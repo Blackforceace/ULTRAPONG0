@@ -1,0 +1,13 @@
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #080808; color: white; font-family: Arial, sans-serif; }
+.game-shell { width: min(94vw, 850px); text-align: center; padding: 24px 12px; }
+h1 { margin: 0 0 8px; font-size: clamp(2rem, 6vw, 3.5rem); letter-spacing: .16em; }
+.instructions, .win-note { color: #aaa; }
+.scoreboard { display: flex; justify-content: space-around; margin: 18px auto 12px; max-width: 800px; }
+.scoreboard div { display: flex; flex-direction: column; gap: 4px; }
+.scoreboard span { color: #aaa; font-size: .8rem; letter-spacing: .12em; }
+.scoreboard strong { font-size: 2rem; }
+canvas { display: block; width: 100%; height: auto; border: 2px solid white; background: black; }
+#message { min-height: 1.5em; color: #ddd; }
+button { border: 1px solid white; background: white; color: black; padding: 12px 22px; font-weight: bold; cursor: pointer; }
+button:hover { background: #ccc; }
