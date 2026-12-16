@@ -1,24 +1,66 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ULTRAPONG0</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ULTRAPONG0</title>
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-<main class="game-shell">
-<h1>ULTRAPONG0</h1>
-<p class="instructions">Player 1: W / S | Player 2: ↑ / ↓</p>
-<div class="scoreboard">
-<div><span>PLAYER 1</span><strong id="score1">0</strong></div>
-<div><span>PLAYER 2</span><strong id="score2">0</strong></div>
-</div>
-<canvas id="game" width="800" height="450"></canvas>
-<p id="message">Press SPACE or click START to play</p>
-<button id="startButton">START / RESTART</button>
-<p class="win-note">First player to 7 points wins.</p>
-</main>
-<script src="script.js"></script>
+  <main class="game-shell">
+
+    <!-- INTRODUCTION -->
+    <section class="intro">
+      <h2>Welcome to ULTRA PONG0!</h2>
+
+      <p>
+        My name is Arthur Lowery, and this is the first look at my Pong game template.
+      </p>
+
+      <p>
+        I currently attend UNT. I'm ready to learn and have a passion for making games!
+      </p>
+
+      <h3>Let's do this!</h3>
+    </section>
+
+    <!-- GAME TITLE -->
+    <h1>ULTRAPONG0</h1>
+
+    <!-- GAME INSTRUCTIONS -->
+    <p class="instructions">
+      Player 1: W / S | Player 2: ↑ / ↓
+    </p>
+
+    <!-- SCOREBOARD -->
+    <div class="scoreboard">
+      <div>
+        <span>PLAYER 1</span>
+        <strong id="score1">0</strong>
+      </div>
+
+      <div>
+        <span>PLAYER 2</span>
+        <strong id="score2">0</strong>
+      </div>
+    </div>
+
+    <!-- GAME SCREEN -->
+    <canvas id="game" width="800" height="450"></canvas>
+
+    <!-- GAME MESSAGE -->
+    <p id="message">Press SPACE or click START to play</p>
+
+    <!-- START BUTTON -->
+    <button id="startButton">START / RESTART</button>
+
+    <!-- WINNING RULE -->
+    <p class="win-note">First player to 7 points wins.</p>
+
+  </main>
+
+  <!-- JAVASCRIPT GAME LOGIC -->
+  <script src="script.js"></script>
 </body>
 </html>
