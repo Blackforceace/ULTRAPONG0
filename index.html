@@ -3,64 +3,35 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ULTRAPONG0 - a black-and-white comet-themed Pong game.">
   <title>ULTRAPONG0</title>
   <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
   <main class="game-shell">
-
-    <!-- INTRODUCTION -->
     <section class="intro">
-      <h2>Welcome to ULTRA PONG0!</h2>
-
-      <p>
-        My name is Arthur Lowery, and this is the first look at my Pong game template.
-      </p>
-
-      <p>
-        I currently attend UNT. I'm ready to learn and have a passion for making games!
-      </p>
-
-      <h3>Let's do this!</h3>
+      <img class="brand-logo" src="ultrapong0-logo.png" alt="ULTRAPONG0 comet ball logo">
+      <div>
+        <p class="eyebrow">A CLASSIC ARCADE GAME</p>
+        <h1>ULTRAPONG0</h1>
+        <p class="tagline">One ball. Two players. Keep it moving.</p>
+      </div>
     </section>
 
-    <!-- GAME TITLE -->
-    <h1>ULTRAPONG0</h1>
+    <p class="instructions">PLAYER 1: W / S <span>|</span> PLAYER 2: ↑ / ↓</p>
 
-    <!-- GAME INSTRUCTIONS -->
-    <p class="instructions">
-      Player 1: W / S | Player 2: ↑ / ↓
-    </p>
+    <section class="scoreboard" aria-label="Scoreboard">
+      <div><span>PLAYER 1</span><strong id="score1">0</strong></div>
+      <div class="versus">VS</div>
+      <div><span>PLAYER 2</span><strong id="score2">0</strong></div>
+    </section>
 
-    <!-- SCOREBOARD -->
-    <div class="scoreboard">
-      <div>
-        <span>PLAYER 1</span>
-        <strong id="score1">0</strong>
-      </div>
-
-      <div>
-        <span>PLAYER 2</span>
-        <strong id="score2">0</strong>
-      </div>
-    </div>
-
-    <!-- GAME SCREEN -->
-    <canvas id="game" width="800" height="450"></canvas>
-
-    <!-- GAME MESSAGE -->
-    <p id="message">Press SPACE or click START to play</p>
-
-    <!-- START BUTTON -->
-    <button id="startButton">START / RESTART</button>
-
-    <!-- WINNING RULE -->
+    <canvas id="game" width="800" height="450" aria-label="Pong game area"></canvas>
+    <p id="message" role="status" aria-live="polite">Press SPACE or click START to play</p>
+    <button id="startButton" type="button">START / RESTART</button>
     <p class="win-note">First player to 7 points wins.</p>
-
+    <p class="credit">ULTRAPONG0 · BUILT BY ARTHUR LOWERY</p>
   </main>
-
-  <!-- JAVASCRIPT GAME LOGIC -->
   <script src="script.js"></script>
 </body>
 </html>
