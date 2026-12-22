@@ -4,6 +4,8 @@ const score1El = document.getElementById("score1");
 const score2El = document.getElementById("score2");
 const messageEl = document.getElementById("message");
 const startButton = document.getElementById("startButton");
+const musicButton = document.getElementById("musicButton");
+const backgroundMusic = document.getElementById("backgroundMusic");
 
 const W = canvas.width;
 const H = canvas.height;
@@ -15,6 +17,7 @@ const keys = Object.create(null);
 const winningScore = 7;
 let running = false;
 let gameOver = false;
+let musicEnabled = true;
 
 // Small background stars sit over the uploaded logo image.
 const stars = Array.from({ length: 65 }, () => ({
@@ -30,10 +33,34 @@ document.addEventListener("keydown", (event) => {
   if (["arrowup", "arrowdown", " "].includes(key)) event.preventDefault();
   if (event.code === "Space" && !running && !gameOver) startGame();
 });
+
 document.addEventListener("keyup", (event) => {
   keys[event.key.toLowerCase()] = false;
 });
+
 startButton.addEventListener("click", startGame);
+musicButton.addEventListener("click", toggleMusic);
+
+function toggleMusic() {
+  musicEnabled = !musicEnabled;
+  backgroundMusic.muted = !musicEnabled;
+  musicButton.textContent = musicEnabled ? "MUSIC: ON" : "MUSIC: OFF";
+  musicButton.setAttribute("aria-pressed", String(!musicEnabled));
+
+  if (musicEnabled && running) {
+    backgroundMusic.play().catch(() => {
+      messageEl.textContent = "Press START to enable the soundtrack.";
+    });
+  }
+}
+
+function startMusic() {
+  if (!musicEnabled) return;
+  backgroundMusic.volume = 0.35;
+  backgroundMusic.play().catch(() => {
+    messageEl.textContent = "Game on! If music does not start, check your browser audio settings.";
+  });
+}
 
 function resetBall(direction = 1) {
   ball.x = W / 2;
@@ -50,9 +77,11 @@ function startGame() {
     score2El.textContent = "0";
     gameOver = false;
   }
+
   resetBall(Math.random() > 0.5 ? 1 : -1);
   running = true;
   messageEl.textContent = "GAME ON!";
+  startMusic();
 }
 
 function scorePoint(player) {
@@ -64,6 +93,7 @@ function scorePoint(player) {
     running = false;
     gameOver = true;
     messageEl.textContent = player === player1 ? "PLAYER 1 WINS!" : "PLAYER 2 WINS!";
+    backgroundMusic.pause();
     return;
   }
 
@@ -85,22 +115,35 @@ function update() {
 
   ball.x += ball.vx;
   ball.y += ball.vy;
-  if (ball.y - ball.radius <= 0 || ball.y + ball.radius >= H) ball.vy *= -1;
 
-  const leftHit = ball.vx < 0 && ball.x - ball.radius <= player1.x + paddle.width &&
-    ball.x + ball.radius >= player1.x && ball.y >= player1.y && ball.y <= player1.y + paddle.height;
-  const rightHit = ball.vx > 0 && ball.x + ball.radius >= player2.x &&
-    ball.x - ball.radius <= player2.x + paddle.width && ball.y >= player2.y && ball.y <= player2.y + paddle.height;
+  if (ball.y - ball.radius <= 0 || ball.y + ball.radius >= H) {
+    ball.vy *= -1;
+  }
+
+  const leftHit = ball.vx < 0 &&
+    ball.x - ball.radius <= player1.x + paddle.width &&
+    ball.x + ball.radius >= player1.x &&
+    ball.y >= player1.y &&
+    ball.y <= player1.y + paddle.height;
+
+  const rightHit = ball.vx > 0 &&
+    ball.x + ball.radius >= player2.x &&
+    ball.x - ball.radius <= player2.x + paddle.width &&
+    ball.y >= player2.y &&
+    ball.y <= player2.y + paddle.height;
 
   if (leftHit) {
     ball.x = player1.x + paddle.width + ball.radius;
     ball.vx = Math.min(Math.abs(ball.vx) * 1.06, 10);
-    ball.vy += ((ball.y - (player1.y + paddle.height / 2)) / (paddle.height / 2)) * 1.8;
+    ball.vy += ((ball.y - (player1.y + paddle.height / 2)) /
+      (paddle.height / 2)) * 1.8;
   }
+
   if (rightHit) {
     ball.x = player2.x - ball.radius;
     ball.vx = -Math.min(Math.abs(ball.vx) * 1.06, 10);
-    ball.vy += ((ball.y - (player2.y + paddle.height / 2)) / (paddle.height / 2)) * 1.8;
+    ball.vy += ((ball.y - (player2.y + paddle.height / 2)) /
+      (paddle.height / 2)) * 1.8;
   }
 
   if (ball.x < 0) scorePoint(player2);
@@ -117,7 +160,7 @@ function drawBackgroundDetails() {
   });
   ctx.globalAlpha = 1;
 
-  // Darken the image slightly so the game pieces stay easy to see.
+  // Darken the logo slightly so the game pieces stay easy to see.
   ctx.fillStyle = "rgba(0, 0, 0, 0.42)";
   ctx.fillRect(0, 0, W, H);
 }

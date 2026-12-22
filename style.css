@@ -1,32 +1,137 @@
 * { box-sizing: border-box; }
 :root { color-scheme: dark; }
 body {
-  margin: 0; min-height: 100vh; display: grid; place-items: center;
-  padding: 20px 0; background: radial-gradient(ellipse at 50% 0%, #252525 0%, #090909 52%, #000 100%);
-  color: #fff; font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px 0;
+  background: radial-gradient(ellipse at 50% 0%, #252525 0%, #090909 52%, #000 100%);
+  color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
 }
-.game-shell { width: min(94vw, 900px); text-align: center; padding: 20px 12px; }
-.intro { display: flex; align-items: center; justify-content: center; gap: 18px; margin: 0 auto 12px; }
-.brand-logo { width: clamp(92px, 16vw, 150px); height: 92px; object-fit: cover; object-position: center; border-radius: 50%; filter: grayscale(1); }
-.eyebrow { margin: 0 0 6px; color: #aaa; font-size: .7rem; letter-spacing: .28em; }
-h1 { margin: 0; font-size: clamp(2rem, 6vw, 3.5rem); letter-spacing: .12em; }
-h1 span { color: #999; }
-.tagline { margin: 7px 0 0; color: #bbb; font-size: .9rem; letter-spacing: .08em; }
-.instructions { color: #ccc; letter-spacing: .08em; font-size: .9rem; }
+.game-shell {
+  width: min(94vw, 900px);
+  text-align: center;
+  padding: 20px 12px;
+}
+.intro {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin: 0 auto 12px;
+}
+.brand-logo {
+  width: clamp(92px, 16vw, 150px);
+  height: 92px;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 50%;
+  filter: grayscale(1);
+}
+.eyebrow {
+  margin: 0 0 6px;
+  color: #aaa;
+  font-size: .7rem;
+  letter-spacing: .28em;
+}
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  letter-spacing: .12em;
+}
+.tagline {
+  margin: 7px 0 0;
+  color: #bbb;
+  font-size: .9rem;
+  letter-spacing: .08em;
+}
+.instructions {
+  color: #ccc;
+  letter-spacing: .08em;
+  font-size: .9rem;
+}
 .instructions span { padding: 0 10px; color: #777; }
-.scoreboard { display: flex; justify-content: center; align-items: center; gap: clamp(35px, 12vw, 110px); margin: 16px auto 12px; }
-.scoreboard div:not(.versus) { display: flex; flex-direction: column; gap: 4px; min-width: 75px; }
-.scoreboard span { color: #aaa; font-size: .75rem; letter-spacing: .15em; }
+.scoreboard {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(35px, 12vw, 110px);
+  margin: 16px auto 12px;
+}
+.scoreboard div:not(.versus) {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 75px;
+}
+.scoreboard span {
+  color: #aaa;
+  font-size: .75rem;
+  letter-spacing: .15em;
+}
 .scoreboard strong { font-size: 2rem; }
-.versus { color: #777; font-size: .75rem; letter-spacing: .2em; }
+.versus {
+  color: #777;
+  font-size: .75rem;
+  letter-spacing: .2em;
+}
 canvas {
-  display: block; width: 100%; height: auto; border: 2px solid #ddd; border-radius: 3px;
-  background: #050505 url("ultrapong0-logo.png") center 48% / cover no-repeat;
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 2px solid #ddd;
+  border-radius: 3px;
+  background: #050505 url("ultrapong0-logo.webp") center 48% / cover no-repeat;
   box-shadow: 0 0 28px rgba(255,255,255,.12);
 }
-#message { min-height: 1.5em; color: #eee; letter-spacing: .05em; }
-button { border: 1px solid #fff; border-radius: 2px; background: #fff; color: #050505; padding: 12px 24px; font-weight: 800; letter-spacing: .12em; cursor: pointer; }
+#message {
+  min-height: 1.5em;
+  color: #eee;
+  letter-spacing: .05em;
+}
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+button {
+  border: 1px solid #fff;
+  border-radius: 2px;
+  background: #fff;
+  color: #050505;
+  padding: 12px 24px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  cursor: pointer;
+}
 button:hover, button:focus-visible { background: #bbb; }
+.secondary-button {
+  background: transparent;
+  color: #fff;
+}
+.secondary-button:hover, .secondary-button:focus-visible {
+  background: #333;
+}
+.music-credit {
+  margin: 13px 0 0;
+  color: #888;
+  font-size: .65rem;
+  letter-spacing: .16em;
+}
 .win-note { color: #999; font-size: .85rem; }
-.credit { margin-top: 24px; color: #666; font-size: .65rem; letter-spacing: .2em; }
-@media (max-width: 520px) { .intro { gap: 8px; } .brand-logo { width: 78px; height: 70px; } .instructions { font-size: .75rem; } }
+.credit {
+  margin-top: 24px;
+  color: #666;
+  font-size: .65rem;
+  letter-spacing: .2em;
+}
+@media (max-width: 520px) {
+  .intro { gap: 8px; }
+  .brand-logo { width: 78px; height: 70px; }
+  .instructions { font-size: .75rem; }
+  button { padding: 11px 15px; font-size: .72rem; }
+}
